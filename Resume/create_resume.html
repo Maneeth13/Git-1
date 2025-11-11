@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .template-selector {
+            margin: 20px 0;
+        }
+        
+        .template-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .template-btn {
+            padding: 8px 16px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .template-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .career-level {
+            margin: 20px 0;
+        }
+        
+        .career-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .career-btn {
+            padding: 8px 16px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .career-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .demo-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .demo-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section, .preview-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .dynamic-section {
+            margin-top: 30px;
+        }
+        
+        .entry {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .entry-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .remove-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .add-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .resume {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        .resume-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        
+        .resume-name {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .resume-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+            color: #7f8c8d;
+        }
+        
+        .resume-section {
+            margin-bottom: 25px;
+        }
+        
+        .resume-section-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        
+        .resume-item {
+            margin-bottom: 15px;
+        }
+        
+        .resume-item-title {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .resume-item-details {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .active {
+            background-color: rgba(255, 255, 255, 0.4) !important;
+            border: 2px solid white !important;
+        }
+        
+        .metrics-note {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        /* New styles for removable fields */
+        .removable-field {
+            position: relative;
+            padding-right: 40px;
+        }
+        
+        .field-remove-btn {
+            position: absolute;
+            right: 0;
+            top: 26px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .field-remove-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <p class="subtitle">Create a targeted resume in minutes</p>
+            
+            <div class="template-selector">
+                <h3>Choose Template Style</h3>
+                <div class="template-buttons">
+                    <button class="template-btn" onclick="selectTemplate('google')">Google</button>
+                    <button class="template-btn" onclick="selectTemplate('microsoft')">Microsoft</button>
+                    <button class="template-btn" onclick="selectTemplate('apple')">Apple</button>
+                    <button class="template-btn" onclick="selectTemplate('amazon')">Amazon</button>
+                    <button class="template-btn" onclick="selectTemplate('tesla')">Tesla</button>
+                    <button class="template-btn" onclick="selectTemplate('meta')">Meta</button>
+                </div>
+            </div>
+            
+            <div class="career-level">
+                <h3>Career Level</h3>
+                <div class="career-buttons">
+                    <button class="career-btn" onclick="selectCareerLevel('internship')">Internship</button>
+                    <button class="career-btn" onclick="selectCareerLevel('higher-education')">Higher Education</button>
+                    <button class="career-btn" onclick="selectCareerLevel('experienced')">Experienced</button>
+                </div>
+            </div>
+            
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="loadDemoData()">Load Demo Data</button>
+                <button class="demo-btn" onclick="hideDemoData()">Hide Demo</button>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="john.doe@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="City, State">
+                </div>
+                
+                <div class="form-group removable-field" id="linkedinGroup">
+                    <label for="linkedin">LinkedIn Profile</label>
+                    <input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe">
+                    <button class="field-remove-btn" onclick="removeField('linkedinGroup')">×</button>
+                </div>
+                
+                <div class="form-group removable-field" id="githubGroup">
+                    <label for="github">GitHub / Portfolio URL</label>
+                    <input type="text" id="github" placeholder="github.com/johndoe">
+                    <button class="field-remove-btn" onclick="removeField('githubGroup')">×</button>
+                </div>
+                
+                <h2 id="summaryHeading">Professional Summary</h2>
+                <div class="form-group">
+                    <textarea id="summary" placeholder="Brief summary of your professional background and skills..."></textarea>
+                </div>
+                
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <textarea id="skills" placeholder="List your key technical skills separated by commas..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="softSkills">Soft Skills & Achievements</label>
+                    <textarea id="softSkills" placeholder="Leadership, collaboration, innovation, etc."></textarea>
+                </div>
+                
+                <div class="dynamic-section">
+                    <h2>Work Experience</h2>
+                    <div id="experienceEntries"></div>
+                    <button class="add-btn" onclick="addExperienceEntry()">
+                        <span>+ Add Experience</span>
+                    </button>
+                    <p class="metrics-note">Tip: Include quantifiable metrics like "Improved performance by 25%" or "Managed a team of 10"</p>
+                </div>
+                
+                <div class="dynamic-section">
+                    <h2>Education</h2>
+                    <div id="educationEntries"></div>
+                    <button class="add-btn" onclick="addEducationEntry()">
+                        <span>+ Add Education</span>
+                    </button>
+                </div>
+                
+                <h2>Certifications</h2>
+                <div class="form-group">
+                    <textarea id="certifications" placeholder="List your certifications..."></textarea>
+                </div>
+                
+                <h2>Projects</h2>
+                <div class="form-group">
+                    <textarea id="projects" placeholder="Describe your key projects with quantifiable results..."></textarea>
+                    <p class="metrics-note">Tip: Include metrics like "Reduced load time by 40%" or "Increased user engagement by 15%"</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="generateResume()">
+                        <span>Generate Resume</span>
+                    </button>
+                    <button class="btn btn-success" onclick="printResume()">
+                        <span>Print Resume</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h2>Resume Preview</h2>
+                <div class="resume" id="resumePreview">
+                    <p class="text-center">Your resume will appear here after you click "Generate Resume"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedTemplate = 'google';
+        let selectedCareerLevel = 'experienced';
+        
+        // Initialize with empty experience and education entries
+        document.addEventListener('DOMContentLoaded', function() {
+            addExperienceEntry();
+            addEducationEntry();
+            
+            // Set default active buttons
+            document.querySelector('.template-btn').classList.add('active');
+            document.querySelector('.career-btn:nth-child(3)').classList.add('active');
+            
+            // Set initial summary heading
+            updateSummaryHeading();
+        });
+
+        function selectTemplate(template) {
+            selectedTemplate = template;
+            
+            // Update active button
+            document.querySelectorAll('.template-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function selectCareerLevel(level) {
+            selectedCareerLevel = level;
+            
+            // Update active button
+            document.querySelectorAll('.career-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update summary heading
+            updateSummaryHeading();
+        }
+
+        function updateSummaryHeading() {
+            const heading = document.getElementById('summaryHeading');
+            if (selectedCareerLevel === 'internship' || selectedCareerLevel === 'higher-education') {
+                heading.textContent = 'Summary';
+            } else {
+                heading.textContent = 'Professional Summary';
+            }
+        }
+
+        function removeField(fieldId) {
+            const fieldGroup = document.getElementById(fieldId);
+            fieldGroup.classList.add('hidden');
+        }
+
+        function addExperienceEntry() {
+            const experienceEntries = document.getElementById('experienceEntries');
+            const expEntry = document.createElement('div');
+            expEntry.className = 'entry';
+            expEntry.innerHTML = `
+                <div class="entry-header">
+                    <div class="entry-title">Experience Entry</div>
+                    <button class="remove-btn" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                </div>
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" class="exp-job-title" placeholder="Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" class="exp-company" placeholder="Tech Company Inc.">
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <input type="text" class="exp-duration" placeholder="Jan 2020 - Present">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="exp-description" placeholder="Describe your responsibilities and achievements with quantifiable metrics..."></textarea>
+                </div>
+            `;
+            experienceEntries.appendChild(expEntry);
+        }
+
+        function addEducationEntry() {
+            const educationEntries = document.getElementById('educationEntries');
+            const eduEntry = document.createElement('div');
+            eduEntry.className = 'entry';
+            eduEntry.innerHTML = `
+                <div class="entry-header">
+                    <div class="entry-title">Education Entry</div>
+                    <button class="remove-btn" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                </div>
+                <div class="form-group">
+                    <label>Degree</label>
+                    <input type="text" class="edu-degree" placeholder="Bachelor of Science in Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>Institution</label>
+                    <input type="text" class="edu-institution" placeholder="University of Technology">
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <input type="text" class="edu-duration" placeholder="2016 - 2020">
+                </div>
+                <div class="form-group">
+                    <label>Achievements (GPA, Honors, etc.)</label>
+                    <input type="text" class="edu-achievements" placeholder="GPA: 3.8, Magna Cum Laude">
+                </div>
+            `;
+            educationEntries.appendChild(eduEntry);
+        }
+
+        function generateResume() {
+            const resumePreview = document.getElementById('resumePreview');
+            
+            // Get basic information
+            const fullName = document.getElementById('fullName').value || 'Your Name';
+            const email = document.getElementById('email').value || 'your.email@example.com';
+            const phone = document.getElementById('phone').value || '+1 (555) 123-4567';
+            const location = document.getElementById('location').value || 'City, State';
+            
+            // Check if LinkedIn field is visible and has value
+            const linkedinGroup = document.getElementById('linkedinGroup');
+            const linkedin = linkedinGroup.classList.contains('hidden') ? '' : 
+                           (document.getElementById('linkedin').value || 'linkedin.com/in/yourprofile');
+            
+            // Check if GitHub field is visible and has value
+            const githubGroup = document.getElementById('githubGroup');
+            const github = githubGroup.classList.contains('hidden') ? '' : 
+                          (document.getElementById('github').value || 'github.com/yourprofile');
+            
+            const summary = document.getElementById('summary').value || 'Professional summary goes here.';
+            const skills = document.getElementById('skills').value || 'Your skills will appear here.';
+            const softSkills = document.getElementById('softSkills').value || 'Your soft skills will appear here.';
+            const certifications = document.getElementById('certifications').value || 'Your certifications will appear here.';
+            const projects = document.getElementById('projects').value || 'Your projects will appear here.';
+            
+            // Get experience entries
+            let experienceHTML = '';
+            const experienceEntries = document.querySelectorAll('#experienceEntries .entry');
+            experienceEntries.forEach(entry => {
+                const jobTitle = entry.querySelector('.exp-job-title').value || 'Job Title';
+                const company = entry.querySelector('.exp-company').value || 'Company';
+                const duration = entry.querySelector('.exp-duration').value || 'Duration';
+                const description = entry.querySelector('.exp-description').value || 'Description of responsibilities and achievements.';
+                
+                experienceHTML += `
+                    <div class="resume-item">
+                        <div class="resume-item-title">${jobTitle}</div>
+                        <div class="resume-item-details">${company} | ${duration}</div>
+                        <div>${description}</div>
+                    </div>
+                `;
+            });
+            
+            // Get education entries
+            let educationHTML = '';
+            const educationEntries = document.querySelectorAll('#educationEntries .entry');
+            educationEntries.forEach(entry => {
+                const degree = entry.querySelector('.edu-degree').value || 'Degree';
+                const institution = entry.querySelector('.edu-institution').value || 'Institution';
+                const duration = entry.querySelector('.edu-duration').value || 'Duration';
+                const achievements = entry.querySelector('.edu-achievements').value || '';
+                
+                educationHTML += `
+                    <div class="resume-item">
+                        <div class="resume-item-title">${degree}</div>
+                        <div class="resume-item-details">${institution} | ${duration}</div>
+                        ${achievements ? `<div>${achievements}</div>` : ''}
+                    </div>
+                `;
+            });
+            
+            // Determine summary heading based on career level
+            const summaryHeading = (selectedCareerLevel === 'internship' || selectedCareerLevel === 'higher-education') 
+                                 ? 'Summary' : 'Professional Summary';
+            
+            // Build the resume HTML based on selected template
+            let resumeHTML = '';
+            
+            switch(selectedTemplate) {
+                case 'google':
+                    resumeHTML = buildGoogleTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                case 'microsoft':
+                    resumeHTML = buildMicrosoftTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                case 'apple':
+                    resumeHTML = buildAppleTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                case 'amazon':
+                    resumeHTML = buildAmazonTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                case 'tesla':
+                    resumeHTML = buildTeslaTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                case 'meta':
+                    resumeHTML = buildMetaTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+                    break;
+                default:
+                    resumeHTML = buildGoogleTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects);
+            }
+            
+            resumePreview.innerHTML = resumeHTML;
+        }
+
+        // Template builders
+        function buildGoogleTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">${summaryHeading}</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Technical Skills</h2>
+                    <p>${skills}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Soft Skills & Achievements</h2>
+                    <p>${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Work Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function buildMicrosoftTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">${summaryHeading}</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Skills</h2>
+                    <p><strong>Technical:</strong> ${skills}</p>
+                    <p><strong>Professional:</strong> ${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Professional Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function buildAppleTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Profile</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Technical Expertise</h2>
+                    <p>${skills}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Professional Attributes</h2>
+                    <p>${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Key Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function buildAmazonTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">${summaryHeading}</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Technical Skills</h2>
+                    <p>${skills}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Leadership Principles & Achievements</h2>
+                    <p>${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Work Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function buildTeslaTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Mission Statement</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Technical Competencies</h2>
+                    <p>${skills}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Innovation & Impact</h2>
+                    <p>${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Professional Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Key Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function buildMetaTemplate(fullName, email, phone, location, linkedin, github, summary, summaryHeading, skills, softSkills, experienceHTML, educationHTML, certifications, projects) {
+            return `
+                <div class="resume-header">
+                    <h1 class="resume-name">${fullName}</h1>
+                    <div class="resume-contact">
+                        <span>${email}</span>
+                        <span>${phone}</span>
+                        <span>${location}</span>
+                        ${linkedin ? `<span>${linkedin}</span>` : ''}
+                        ${github ? `<span>${github}</span>` : ''}
+                    </div>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">About</h2>
+                    <p>${summary}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Technical Skills</h2>
+                    <p>${skills}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Impact & Collaboration</h2>
+                    <p>${softSkills}</p>
+                </div>
+                
+                ${experienceHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Experience</h2>
+                    ${experienceHTML}
+                </div>
+                ` : ''}
+                
+                ${educationHTML ? `
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Education</h2>
+                    ${educationHTML}
+                </div>
+                ` : ''}
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Certifications</h2>
+                    <p>${certifications}</p>
+                </div>
+                
+                <div class="resume-section">
+                    <h2 class="resume-section-title">Projects</h2>
+                    <p>${projects}</p>
+                </div>
+            `;
+        }
+
+        function printResume() {
+            const resumeContent = document.getElementById('resumePreview').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = resumeContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+
+        function loadDemoData() {
+            // Fill form with demo data based on selected template and career level
+            let demoData = getDemoData(selectedTemplate, selectedCareerLevel);
+            
+            document.getElementById("fullName").value = demoData.fullName;
+            document.getElementById("email").value = demoData.email;
+            document.getElementById("phone").value = demoData.phone;
+            document.getElementById("location").value = demoData.location;
+            
+            // Reset LinkedIn and GitHub fields to be visible
+            document.getElementById('linkedinGroup').classList.remove('hidden');
+            document.getElementById('githubGroup').classList.remove('hidden');
+            document.getElementById("linkedin").value = demoData.linkedin;
+            document.getElementById("github").value = demoData.github;
+            
+            document.getElementById("summary").value = demoData.summary;
+            document.getElementById("skills").value = demoData.skills;
+            document.getElementById("softSkills").value = demoData.softSkills;
+            
+            // Clear and add experience entries
+            const experienceEntries = document.getElementById("experienceEntries");
+            experienceEntries.innerHTML = "";
+            
+            demoData.experience.forEach(exp => {
+                const expEntry = document.createElement('div');
+                expEntry.className = 'entry';
+                expEntry.innerHTML = `
+                    <div class="entry-header">
+                        <div class="entry-title">Experience Entry</div>
+                        <button class="remove-btn" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" class="exp-job-title" value="${exp.jobTitle}">
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" class="exp-company" value="${exp.company}">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" class="exp-duration" value="${exp.duration}">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="exp-description">${exp.description}</textarea>
+                    </div>
+                `;
+                experienceEntries.appendChild(expEntry);
+            });
+            
+            // Clear and add education entries
+            const educationEntries = document.getElementById("educationEntries");
+            educationEntries.innerHTML = "";
+            
+            demoData.education.forEach(edu => {
+                const eduEntry = document.createElement('div');
+                eduEntry.className = 'entry';
+                eduEntry.innerHTML = `
+                    <div class="entry-header">
+                        <div class="entry-title">Education Entry</div>
+                        <button class="remove-btn" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree</label>
+                        <input type="text" class="edu-degree" value="${edu.degree}">
+                    </div>
+                    <div class="form-group">
+                        <label>Institution</label>
+                        <input type="text" class="edu-institution" value="${edu.institution}">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" class="edu-duration" value="${edu.duration}">
+                    </div>
+                    <div class="form-group">
+                        <label>Achievements (GPA, Honors, etc.)</label>
+                        <input type="text" class="edu-achievements" value="${edu.achievements}">
+                    </div>
+                `;
+                educationEntries.appendChild(eduEntry);
+            });
+            
+            document.getElementById("certifications").value = demoData.certifications;
+            document.getElementById("projects").value = demoData.projects;
+            
+            generateResume();
+        }
+
+        function getDemoData(template, careerLevel) {
+            // Tesla templates
+            if (template === 'tesla') {
+                if (careerLevel === 'internship') {
+                    return {
+                        fullName: "Sarah Chen",
+                        email: "sarah.chen@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Los Angeles, CA",
+                        linkedin: "linkedin.com/in/sarahchen",
+                        github: "github.com/sarahchen",
+                        summary: "Highly motivated final-year Mechanical Engineering student seeking a Manufacturing Engineering Intern role at Tesla. Eager to apply First Principles Thinking to rapidly optimize production efficiency and contribute directly to the goal of achieving maximum output and speed.",
+                        skills: "CAD (SolidWorks), CAM, MATLAB/Simulink, Python, C++, GD&T, Finite Element Analysis (FEA), Lean, Six Sigma (Green Belt), Robotics (FANUC), Rapid Prototyping, Supply Chain Optimization",
+                        softSkills: "First Principles Thinking, Bias for Action, Resourcefulness, Speed of Execution",
+                        experience: [
+                            {
+                                jobTitle: "Manufacturing Lab Assistant",
+                                company: "USC School of Engineering",
+                                duration: "2022 - Present",
+                                description: "Maintained and calibrated 12 high-precision CNC and waterjet machines, achieving 99% uptime through proactive and hands-on maintenance protocols. Trained 40+ students on safety and operation, teaching them to minimize waste and maximize material yield using Lean Manufacturing techniques."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "B.S. in Mechanical Engineering, Emphasis in Robotics and Automation",
+                                institution: "University of Southern California (USC)",
+                                duration: "2020 - 2024",
+                                achievements: "GPA: 3.8/4.0"
+                            }
+                        ],
+                        certifications: "",
+                        projects: "Automated Quality Control System (Capstone): Designed and rapidly prototyped a low-cost visual inspection system that reduced quality control check time by 35% compared to manual processes, demonstrating scrappy engineering. Improved overall system throughput by 20% by optimizing microcontroller logic. Executed a DFMA (Design for Manufacturing and Assembly) review, identifying three design improvements that cut assembly time in half.\n\nBattery Management System (BMS) Modeling: Developed a thermal runaway simulation model from First Principles, predicting cell failure with 95% accuracy under extreme conditions. Applied Bias for Action by executing a sensitivity analysis that identified the single most critical variable for maximizing battery lifespan, informing future hardware design."
+                    };
+                } else if (careerLevel === 'higher-education') {
+                    return {
+                        fullName: "Dr. Arya Sharma",
+                        email: "arya.sharma@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Cambridge, MA",
+                        linkedin: "linkedin.com/in/aryasharma",
+                        github: "github.com/aryasharma",
+                        summary: "Ph.D. in Chemical Engineering with 5+ years of advanced research in solid-state battery chemistry and materials science. Published 7 high-impact papers on anode composition. Proven ability to apply First Principles to invent and simplify complex manufacturing processes. Seeking a Battery Materials Scientist role focused on achieving radical improvements in energy density and cycle life.",
+                        skills: "COMSOL, MATLAB/Simulink, Python, Statistical Process Control (SPC), Solid-State Electrolytes, Electrochemistry, XRD, SEM, Material Synthesis, Process Flow Modeling",
+                        softSkills: "First Principles, Radical Efficiency, Vertical Integration, Rapid Iteration, Research Excellence",
+                        experience: [
+                            {
+                                jobTitle: "Research Fellow",
+                                company: "MIT Electrochemical Materials Laboratory",
+                                duration: "2018 - 2023",
+                                description: "Pioneered a new electrolyte fabrication technique that reduced processing time by 50% and lowered material costs by 30%, demonstrating extreme resourcefulness. Applied First Principles Thinking to fundamentally redesign the cathode structure, resulting in a 15% increase in simulated energy density compared to industry standards. Scaled lab-bench experiments to a continuous-flow reactor setup, bridging the gap between fundamental chemistry and high-volume manufacturing readiness."
+                            },
+                            {
+                                jobTitle: "Graduate Teaching Assistant",
+                                company: "MIT Department of Chemical Engineering",
+                                duration: "2016 - 2018",
+                                description: "Taught advanced kinetics and process control, focusing on case studies that highlight vertical integration and operational efficiency."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "Ph.D. in Chemical Engineering",
+                                institution: "Massachusetts Institute of Technology (MIT)",
+                                duration: "2016 - 2023",
+                                achievements: ""
+                            },
+                            {
+                                degree: "M.S. in Materials Science",
+                                institution: "Massachusetts Institute of Technology (MIT)",
+                                duration: "2014 - 2016",
+                                achievements: ""
+                            }
+                        ],
+                        certifications: "",
+                        projects: ""
+                    };
+                } else if (careerLevel === 'experienced') {
+                    return {
+                        fullName: "David Lee",
+                        email: "david.lee@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Fremont, CA",
+                        linkedin: "linkedin.com/in/davidlee",
+                        github: "github.com/davidlee",
+                        summary: "Senior Production Leader with 8 years of experience in high-volume automotive manufacturing, consistently driving 2x growth in output year-over-year. Expertise in factory layout optimization and automation. Known for applying First Principles to solve seemingly impossible problems and delivering results with unmatched speed and efficiency.",
+                        skills: "Robotics (PLC/Ladder Logic), Vision Systems, CAD/CAM, Supply Chain Management, Data Analytics, High-Volume Production, Lean, Six Sigma, Factory Layout, Automation, Vertical Integration, Kaizen",
+                        softSkills: "First Principles, Bias for Action, Efficiency at Scale, Resourcefulness, Speed, Leadership",
+                        experience: [
+                            {
+                                jobTitle: "Manufacturing Lead",
+                                company: "Global Automotive Corp (GAC)",
+                                duration: "2019 - Present",
+                                description: "Challenged the existing process and redesigned a key assembly line, cutting cycle time by 40% and increasing overall production capacity by 25% within two quarters. Demonstrated Bias for Action by personally leading the integration of a new robot fleet (10+ units), which immediately reduced human error by 95% on the designated assembly cell. Delivered Results by reducing the need for external suppliers by streamlining vertical integration on two critical sub-assemblies, resulting in $8M in annual cost savings."
+                            },
+                            {
+                                jobTitle: "Process Engineer",
+                                company: "Precision Robotics Inc.",
+                                duration: "2015 - 2019",
+                                description: "Applied First Principles to optimize CNC code generation, reducing machining time for a complex part by 30% without compromising material integrity. Took Scrappy Ownership of an underperforming tool chain, implementing a preventative maintenance system that decreased unscheduled downtime from 10% to under 1%. Collaborated cross-functionally with the design team to introduce a DFMA (Design for Manufacturing and Assembly) review process, speeding up NPI (New Product Introduction) time by 6 weeks."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "M.S. in Industrial Engineering",
+                                institution: "Stanford University",
+                                duration: "2013 - 2015",
+                                achievements: ""
+                            },
+                            {
+                                degree: "B.S. in Manufacturing Engineering Technology",
+                                institution: "Purdue University",
+                                duration: "2009 - 2013",
+                                achievements: ""
+                            }
+                        ],
+                        certifications: "",
+                        projects: ""
+                    };
+                }
+            }
+            
+            // Microsoft templates
+            if (template === 'microsoft') {
+                if (careerLevel === 'internship') {
+                    return {
+                        fullName: "Sarah Chen",
+                        email: "sarah.chen@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Los Angeles, CA",
+                        linkedin: "linkedin.com/in/sarahchen",
+                        github: "github.com/sarahchen",
+                        summary: "Highly motivated final-year Computer Science student seeking a Software Engineer Intern role at Microsoft to apply passion for scalable software development and cloud technologies. Eager to contribute to projects utilizing Azure and the C# stack while demonstrating a growth mindset.",
+                        skills: "C#, C++, Python, Java, SQL, PowerShell, Azure (VMs, Functions, Storage), Git, Docker, Kubernetes, .NET Framework, Visual Studio, SQL Server",
+                        softSkills: "Growth Mindset, Problem-Solving, Team Leadership, Technical Communication",
+                        experience: [
+                            {
+                                jobTitle: "Teaching Assistant",
+                                company: "USC Department of Computer Science",
+                                duration: "2022 - Present",
+                                description: "Coordinated weekly lab sessions for 45 students in 'Introduction to Programming' using C++, focusing on foundational concepts and problem-solving. Mentored students and fostered a collaborative learning environment, resulting in a 12% improvement in average student pass rates."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "B.S. in Computer Science, Emphasis in Data Science",
+                                institution: "University of Southern California (USC)",
+                                duration: "2020 - 2024",
+                                achievements: "GPA: 3.8/4.0"
+                            }
+                        ],
+                        certifications: "",
+                        projects: "Real-Time Traffic Prediction Model: Developed a regression model using historical and real-time sensor data, achieving 92% prediction accuracy for peak-hour traffic in a simulated metro area. Reduced data processing time by 40% by migrating the data pipeline to Azure Blob Storage and optimizing data retrieval scripts.\n\nE-Commerce Chatbot Integration: Built an AI-powered customer service chatbot using C# (.NET) that handled 60% of routine customer queries, improving support team efficiency. Integrated the bot via a REST API with the existing platform, which demonstrated strong cross-functional collaboration with the deployment team."
+                    };
+                } else if (careerLevel === 'higher-education') {
+                    return {
+                        fullName: "Dr. Arya Sharma",
+                        email: "arya.sharma@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Cambridge, MA",
+                        linkedin: "linkedin.com/in/aryasharma",
+                        github: "github.com/aryasharma",
+                        summary: "Ph.D. in Data Science with 5+ years of advanced research in applied machine learning and natural language processing (NLP). Published 7 peer-reviewed papers with high citation count. Proven ability to lead complex projects, secure funding, and thrive in an ambiguous problem space. Seeking a Data Scientist role focused on Azure AI and responsible innovation.",
+                        skills: "TensorFlow, PyTorch, Scikit-learn, NLP, Computer Vision, Model Deployment, Microsoft Azure (AI Services, ML Studio), Docker, Kubernetes, CI/CD, Python, C++, R, SQL, MATLAB",
+                        softSkills: "Research Leadership, Complex Problem Solving, Cross-functional Collaboration, Technical Communication",
+                        experience: [
+                            {
+                                jobTitle: "Research Fellow",
+                                company: "MIT Laboratory for AI and Decision Making",
+                                duration: "2018 - 2023",
+                                description: "Led a 4-person team focused on optimizing deep learning models for faster inference, resulting in a 30% reduction in computation time on the Azure HPC cluster. Secured a $150K grant by writing a compelling proposal on novel techniques for Responsible AI and algorithmic fairness. Designed and executed computational experiments on massive datasets, presenting findings at 8 international conferences, reflecting a dedication to intellectual curiosity."
+                            },
+                            {
+                                jobTitle: "Graduate Teaching Assistant",
+                                company: "MIT Department of Electrical Engineering & Computer Science",
+                                duration: "2016 - 2018",
+                                description: "Mentored and supervised the research of 12 undergraduate students, empowering them to successfully complete their capstone projects."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "Ph.D. in Data Science",
+                                institution: "Massachusetts Institute of Technology (MIT)",
+                                duration: "2016 - 2023",
+                                achievements: ""
+                            },
+                            {
+                                degree: "M.S. in Electrical Engineering",
+                                institution: "Massachusetts Institute of Technology (MIT)",
+                                duration: "2014 - 2016",
+                                achievements: ""
+                            }
+                        ],
+                        certifications: "",
+                        projects: ""
+                    };
+                } else if (careerLevel === 'experienced') {
+                    return {
+                        fullName: "David Lee",
+                        email: "david.lee@email.com",
+                        phone: "(123) 456-7890",
+                        location: "Seattle, WA",
+                        linkedin: "linkedin.com/in/davidlee",
+                        github: "github.com/davidlee",
+                        summary: "Product Management Leader with 8 years of experience launching and scaling B2B SaaS products, driving over $50M in annual recurring revenue (ARR). Expertise in Agile methodologies, cross-functional team leadership, and leveraging Azure Cloud Services for product innovation. Seeking a Principal Product Manager role to empower customers and shape the future of Microsoft Teams.",
+                        skills: "Product Strategy, SaaS GTM, Product Roadmapping, P&L Management, User Empathy, Agile/Scrum, Azure DevOps, C# (.NET), SQL, Data Analytics, Generative AI",
+                        softSkills: "Stakeholder Management, Mentorship, Team Empowerment, Global Collaboration, Strategic Vision",
+                        experience: [
+                            {
+                                jobTitle: "Senior Product Manager",
+                                company: "NexusTech Solutions",
+                                duration: "2019 - Present",
+                                description: "Led the full lifecycle launch of a new cloud security platform built on Azure, generating $25M in ARR within 18 months and expanding market share by 20%. Reduced customer churn by 15% after implementing a new AI-driven personalization engine, reflecting a commitment to customer obsession. Managed a cross-functional team of 12 (Engineering, UX, Marketing), defining clear roadmaps and fostering a culture of open collaboration and rapid iteration."
+                            },
+                            {
+                                jobTitle: "Product Manager",
+                                company: "Innovate Systems",
+                                duration: "2015 - 2019",
+                                description: "Grew the subscription customer base by 40% by launching a freemium offering, converting 12,000+ trial users to paid subscriptions via data-driven marketing. Optimized the core microservices architecture on Azure Functions, resulting in a 30% improvement in system performance and reduced operational costs. Conducted in-depth market analyses to identify key opportunities, demonstrating the strategic vision required for long-term product success."
+                            }
+                        ],
+                        education: [
+                            {
+                                degree: "M.B.A. in Strategic Management",
+                                institution: "The Wharton School, University of Pennsylvania",
+                                duration: "2013 - 2015",
+                                achievements: ""
+                            },
+                            {
+                                degree: "B.S. in Electrical Engineering",
+                                institution: "University of Texas at Austin",
+                                duration: "2009 - 2013",
+                                achievements: ""
+                            }
+                        ],
+                        certifications: "",
+                        projects: ""
+                    };
+                }
+            }
+            
+            // Default to Google template if no match
+            return {
+                fullName: "Alex Johnson",
+                email: "alex.johnson@example.com",
+                phone: "+1 (555) 123-4567",
+                location: "San Francisco, CA",
+                linkedin: "linkedin.com/in/alexjohnson",
+                github: "github.com/alexjohnson",
+                summary: "Innovative software engineer with 5+ years of experience building scalable web applications. Strong focus on performance optimization and user experience. Successfully led a team of 8 developers to deliver projects 20% ahead of schedule.",
+                skills: "JavaScript, React, Node.js, Python, AWS, Docker, Kubernetes, SQL, MongoDB",
+                softSkills: "Leadership, Agile Methodology, Cross-functional Collaboration, Problem Solving, Mentoring, Public Speaking",
+                experience: [
+                    {
+                        jobTitle: "Senior Software Engineer",
+                        company: "Tech Solutions Inc.",
+                        duration: "Jan 2019 - Present",
+                        description: "Led development of a customer portal serving 50,000+ users, improving page load times by 40%. Managed a team of 8 developers, increasing team productivity by 25%. Implemented CI/CD pipeline reducing deployment time by 60%."
+                    },
+                    {
+                        jobTitle: "Software Engineer",
+                        company: "Digital Innovations LLC",
+                        duration: "Mar 2016 - Dec 2018",
+                        description: "Developed and maintained multiple web applications using React and Node.js. Collaborated with UX designers to implement responsive designs. Reduced bug reports by 30% through comprehensive testing."
+                    }
+                ],
+                education: [
+                    {
+                        degree: "Bachelor of Science in Computer Science",
+                        institution: "University of California, Berkeley",
+                        duration: "2012 - 2016",
+                        achievements: "Graduated Magna Cum Laude, GPA: 3.8/4.0"
+                    }
+                ],
+                certifications: "AWS Certified Solutions Architect, Google Cloud Professional Developer, Scrum Master Certification",
+                projects: "E-commerce Platform: Built a full-stack e-commerce solution serving 10,000+ products. Machine Learning API: Developed a REST API for image classification using TensorFlow."
+            };
+        }
+
+        function hideDemoData() {
+            // Clear all form fields
+            document.getElementById("fullName").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("location").value = "";
+            document.getElementById("linkedin").value = "";
+            document.getElementById("github").value = "";
+            document.getElementById("summary").value = "";
+            document.getElementById("skills").value = "";
+            document.getElementById("softSkills").value = "";
+            
+            // Reset removable fields to be visible
+            document.getElementById('linkedinGroup').classList.remove('hidden');
+            document.getElementById('githubGroup').classList.remove('hidden');
+            
+            // Clear experience entries
+            const experienceEntries = document.getElementById("experienceEntries");
+            experienceEntries.innerHTML = "";
+            addExperienceEntry();
+            
+            // Clear education entries
+            const educationEntries = document.getElementById("educationEntries");
+            educationEntries.innerHTML = "";
+            addEducationEntry();
+            
+            document.getElementById("certifications").value = "";
+            document.getElementById("projects").value = "";
+            
+            // Reset preview
+            document.getElementById('resumePreview').innerHTML = '<p class="text-center">Your resume will appear here after you click "Generate Resume"</p>';
+        }
+    </script>
+</body>
+</html>
